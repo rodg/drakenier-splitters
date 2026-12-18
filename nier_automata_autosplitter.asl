@@ -34,6 +34,16 @@ state("NieRAutomata", "1.02")
 	bool isLoading: 0x14005F4;
 }
 
+// Steam 2026-11 build: the 1.02 addresses mapped through steam_2026_11.map, made by jasper3108 with low iq ai
+state("NieRAutomata", "1.04")
+{
+	bool isWorldLoaded: 0xF6E3C0;
+	byte playerNameSetStatus: 0x124E1CC;
+	string32 currentCutscene: 0x1780978, 0x294;
+	bool isCutscenePlaying: 0x102A584;
+	bool isLoading: 0x1400964;
+}
+
 init
 {
 	int moduleSize = modules.First().ModuleMemorySize;
@@ -50,9 +60,11 @@ init
 		case 26476544:
 			version = "BAGS";
 			break;
-
+		case 25944064:
+			version = "1.04";
+			break;
 	}
-	print("ModuleMemorySize: " + modules.First().ModuleMemorySize.ToString());
+	print("ModuleMemorySize: " + moduleSize.ToString());
 }
 
 startup
